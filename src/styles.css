@@ -1,0 +1,185 @@
+body {
+  font-family: "Comic Sans MS", "Comic Sans", cursive;
+  background-color: #111111;
+  color: #fff7ed;
+  margin: 0;
+  padding: 20px;
+  line-height: 1.5;
+}
+
+header,
+main,
+footer {
+  max-width: 800px;
+  margin: 0 auto 20px auto;
+}
+
+header {
+  text-align: center;
+  border-bottom: 2px solid #f97316;
+  padding-bottom: 12px;
+}
+
+h1,
+h2 {
+  color: #f97316;
+}
+
+section {
+  background-color: #1d1d1d;
+  border: 1px solid #f97316;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  color: #fdba74;
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #f97316;
+  border-radius: 6px;
+  background-color: #111111;
+  color: #fff7ed;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkbox-group label {
+  margin-bottom: 0;
+  color: #fff7ed;
+}
+
+button {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.btn-primary {
+  background-color: #f97316;
+  color: #111111;
+  width: 100%;
+}
+
+.btn-edit {
+  background-color: #fb923c;
+  color: #111111;
+}
+
+.btn-delete {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background-color: #111111;
+  border: 1px solid #52280c;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.workout-calories.gain {
+  color: #fb923c;
+}
+
+.workout-calories.burn {
+  color: #f87171;
+}
+
+.workout-actions {
+  display: flex;
+  gap: 8px;
+}
+
+footer {
+  text-align: center;
+  color: #fdba74;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+nav {
+  margin-top: 12px;
+}
+
+.nav-menu {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-menu li {
+  display: block;
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-link {
+  display: inline-block;
+  text-decoration: none;
+  color: #cfe0d7;
+  background-color: #1f2623;
+  border: 1px solid #35443d;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-weight: bold;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover {
+  background-color: #293530;
+  border-color: #6b9080;
+  color: #ffffff;
+}
+
+.nav-link.active {
+  background-color: #6b9080;
+  border-color: #6b9080;
+  color: #101513;
+}

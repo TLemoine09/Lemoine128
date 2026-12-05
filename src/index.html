@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sigma Johns</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Sigma Johns</h1>
+      <p class="subtitle">Log your daily activities and track your fitness goals easily</p>
+      <nav aria-label="Main navigation">
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link active" aria-current="page">Calculator</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+    </ul>
+  </nav>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Add Entry</h2>
+      <form id="workout-form" onsubmit="event.preventDefault(); addItem();">
+        <div class="form-group">
+          <label for="workout-title">Workout or Meal</label>
+          <input
+            type="text"
+            id="workout-title"
+            name="title"
+            placeholder="Example: Push-ups, Running, Breakfast, etc."
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="workout-calories">Calories</label>
+          <input
+            type="number"
+            id="workout-calories"
+            name="calories"
+            placeholder="Example: 600"
+            min="1"
+            max="10000"
+            required
+          />
+        </div>
+
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="gain-weight" name="gainWeight" />
+          <label for="gain-weight">Gain weight (add calories)</label>
+        </div>
+
+        <button type="submit" class="btn-primary">Add</button>
+      </form>
+    </section>
+
+    <section class="card list-section" aria-labelledby="list-heading">
+      <div class="list-header">
+        <h2 id="list-heading">Entries</h2>
+        <div class="total-badge" aria-live="polite">
+          Net Total: <strong id="total-calories">0</strong> calories
+        </div>
+      </div>
+
+      <ul id="items-list" class="workout-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Sigma Johns &copy; 2026 &bull; Web Application</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
