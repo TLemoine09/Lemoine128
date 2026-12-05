@@ -1,9 +1,15 @@
 async function loadItems() {
-  const response = await fetch("/api/get-items");
-  const items = await response.json();
-
   const list = document.getElementById("items-list");
   const totalEl = document.getElementById("total-calories");
+  if (!list) return;
+
+  const response = await fetch("/api/get-items");
+  if (!response.ok) {
+    console.error("Failed to load items:", response.status);
+    return;
+  }
+
+  const items = await response.json();
   list.innerHTML = "";
 
   let total = 0;
@@ -14,18 +20,40 @@ async function loadItems() {
     const isGain = cal >= 0;
     const calText = isGain ? `Gain: +${cal} calories` : `Burn: ${cal} calories`;
 
-    list.innerHTML += `
-      <li>
-        <div>
-          <span>${item.title}</span>
-          <p class="workout-calories ${isGain ? "gain" : "burn"}">${calText}</p>
-        </div>
-        <div class="workout-actions">
-          <button class="btn-edit" onclick="editItem(${item.id}, '${item.title.replace(/'/g, "\\'")}', ${cal})">Edit</button>
-          <button class="btn-delete" onclick="deleteItem(${item.id})">Delete</button>
-        </div>
-      </li>
-    `;
+    const li = document.createElement("li");
+
+    const infoDiv = document.createElement("div");
+    const titleSpan = document.createElement("span");
+    titleSpan.textContent = item.title;
+
+    const calP = document.createElement("p");
+    calP.className = `workout-calories ${isGain ? "gain" : "burn"}`;
+    calP.textContent = calText;
+
+    infoDiv.appendChild(titleSpan);
+    infoDiv.appendChild(calP);
+
+    const actionsDiv = document.createElement("div");
+    actionsDiv.className = "workout-actions";
+
+    const editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.className = "btn-edit";
+    editBtn.textContent = "Edit";
+    editBtn.addEventListener("click", () => editItem(item.id, item.title, cal));
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.type = "button";
+    deleteBtn.className = "btn-delete";
+    deleteBtn.textContent = "Delete";
+    deleteBtn.addEventListener("click", () => deleteItem(item.id));
+
+    actionsDiv.appendChild(editBtn);
+    actionsDiv.appendChild(deleteBtn);
+
+    li.appendChild(infoDiv);
+    li.appendChild(actionsDiv);
+    list.appendChild(li);
   }
 
   if (totalEl) {
@@ -39,6 +67,8 @@ async function addItem() {
   const caloriesInput = document.getElementById("workout-calories");
   const gainCheckbox = document.getElementById("gain-weight");
 
+  if (!titleInput || !caloriesInput) return;
+
   const title = titleInput.value.trim();
   const amount = parseInt(caloriesInput.value, 10);
 
@@ -49,17 +79,25 @@ async function addItem() {
 
   const calories = gainCheckbox && gainCheckbox.checked ? amount : -amount;
 
-  await fetch("/api/add-item", {
+  const response = await fetch("/api/add-item", {
     method: "POST",
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ title: title, calories: calories }),
   });
+
+  if (!response.ok) {
+    const errText = await response.text();
+    console.error("Failed to add item:", response.status, errText);
+    return;
+  }
 
   titleInput.value = "";
   caloriesInput.value = "";
   if (gainCheckbox) {
     gainCheckbox.checked = false;
   }
-  loadItems();
+
+  await loadItems();
 }
 
 // UPDATE: ask for a new title and calories, then save them
@@ -73,15 +111,19 @@ async function editItem(id, currentTitle, currentCalories) {
     "Enter new calories (negative for burn, positive for gain):",
     currentCalories
   );
-  const newCalories = parseInt(newCalInput, 10);
+  if (newCalInput === null) {
+    return;
+  }
 
-  if (newCalInput === null || Number.isNaN(newCalories) || newCalories === 0) {
+  const newCalories = parseInt(newCalInput, 10);
+  if (Number.isNaN(newCalories) || newCalories === 0) {
     alert("Please enter a non-zero number.");
     return;
   }
 
-  await fetch("/api/update-item", {
+  const response = await fetch("/api/update-item", {
     method: "POST",
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       id: id,
       title: newTitle.trim(),
@@ -89,7 +131,12 @@ async function editItem(id, currentTitle, currentCalories) {
     }),
   });
 
-  loadItems();
+  if (!response.ok) {
+    console.error("Failed to update item:", response.status);
+    return;
+  }
+
+  await loadItems();
 }
 
 // DELETE: remove an entry
@@ -98,12 +145,18 @@ async function deleteItem(id) {
     return;
   }
 
-  await fetch("/api/delete-item", {
+  const response = await fetch("/api/delete-item", {
     method: "POST",
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ id: id }),
   });
 
-  loadItems();
+  if (!response.ok) {
+    console.error("Failed to delete item:", response.status);
+    return;
+  }
+
+  await loadItems();
 }
 
 // Show entries when the page opens
