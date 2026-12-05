@@ -10,20 +10,20 @@
   <header class="site-header">
     <div class="container">
       <h1>Sigma Johns</h1>
-      <p class="subtitle">Log your daily activities and track your fitness goals easily</p>
-      <nav aria-label="Main navigation">
-    <ul class="nav-menu">
-      <li><a href="index.html" class="nav-link active" aria-current="page">Calculator</a></li>
-      <li><a href="about.html" class="nav-link">About</a></li>
-      <li><a href="reviews.html" class="nav-link">Reviews</a></li>
-    </ul>
-  </nav>
+      <p class="subtitle">Track workouts, meals, and calories</p>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link active">Calculator</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
   <main class="container main-grid">
-    <section class="card form-section" aria-labelledby="form-heading">
-      <h2 id="form-heading">Add Entry</h2>
+    <section class="card form-section">
+      <h2>Add Entry</h2>
       <form id="workout-form" onsubmit="event.preventDefault(); addItem();">
         <div class="form-group">
           <label for="workout-title">Workout or Meal</label>
@@ -31,7 +31,7 @@
             type="text"
             id="workout-title"
             name="title"
-            placeholder="Example: Push-ups, Running, Breakfast, etc."
+            placeholder="Weightlifting, Swimming, Breakfast, Lunch, etc."
             required
           />
         </div>
@@ -42,7 +42,7 @@
             type="number"
             id="workout-calories"
             name="calories"
-            placeholder="Example: 600"
+            placeholder="600"
             min="1"
             max="10000"
             required
@@ -51,17 +51,17 @@
 
         <div class="form-group checkbox-group">
           <input type="checkbox" id="gain-weight" name="gainWeight" />
-          <label for="gain-weight">Gain weight (add calories)</label>
+          <label for="gain-weight">Gain weight</label>
         </div>
 
         <button type="submit" class="btn-primary">Add</button>
       </form>
     </section>
 
-    <section class="card list-section" aria-labelledby="list-heading">
+    <section class="card list-section">
       <div class="list-header">
-        <h2 id="list-heading">Entries</h2>
-        <div class="total-badge" aria-live="polite">
+        <h2>Entries</h2>
+        <div class="total-badge">
           Net Total: <strong id="total-calories">0</strong> calories
         </div>
       </div>
@@ -72,7 +72,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>Sigma Johns &copy; 2026 &bull; Web Application</p>
+      <p>Sigma Johns &bull; Web App</p>
     </div>
   </footer>
 

@@ -61,7 +61,6 @@ async function loadItems() {
   }
 }
 
-// CREATE: add a new entry using the inputs on the page
 async function addItem() {
   const titleInput = document.getElementById("workout-title");
   const caloriesInput = document.getElementById("workout-calories");
@@ -73,10 +72,11 @@ async function addItem() {
   const amount = parseInt(caloriesInput.value, 10);
 
   if (title === "" || Number.isNaN(amount) || amount <= 0) {
-    alert("Please enter a workout or meal and a calorie amount greater than 0!");
+    alert("Enter a workout or meal and a calorie number above 0.");
     return;
   }
 
+  // Positive = calorie gain, negative = calorie burn
   const calories = gainCheckbox && gainCheckbox.checked ? amount : -amount;
 
   const response = await fetch("/api/add-item", {
@@ -86,8 +86,7 @@ async function addItem() {
   });
 
   if (!response.ok) {
-    const errText = await response.text();
-    console.error("Failed to add item:", response.status, errText);
+    console.error("Failed to add item:", response.status);
     return;
   }
 
@@ -100,15 +99,14 @@ async function addItem() {
   await loadItems();
 }
 
-// UPDATE: ask for a new title and calories, then save them
 async function editItem(id, currentTitle, currentCalories) {
-  const newTitle = prompt("Enter the new workout or meal:", currentTitle);
+  const newTitle = prompt("New workout or meal:", currentTitle);
   if (newTitle === null || newTitle.trim() === "") {
     return;
   }
 
   const newCalInput = prompt(
-    "Enter new calories (negative for burn, positive for gain):",
+    "New calories (+ for gain, - for burn):",
     currentCalories
   );
   if (newCalInput === null) {
@@ -117,7 +115,7 @@ async function editItem(id, currentTitle, currentCalories) {
 
   const newCalories = parseInt(newCalInput, 10);
   if (Number.isNaN(newCalories) || newCalories === 0) {
-    alert("Please enter a non-zero number.");
+    alert("Enter a non-zero number.");
     return;
   }
 
@@ -139,9 +137,8 @@ async function editItem(id, currentTitle, currentCalories) {
   await loadItems();
 }
 
-// DELETE: remove an entry
 async function deleteItem(id) {
-  if (!confirm("Are you sure you want to delete this?")) {
+  if (!confirm("Delete this entry?")) {
     return;
   }
 
@@ -159,5 +156,4 @@ async function deleteItem(id) {
   await loadItems();
 }
 
-// Show entries when the page opens
 document.addEventListener("DOMContentLoaded", loadItems);
