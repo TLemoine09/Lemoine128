@@ -182,4 +182,54 @@ nav {
   background-color: #f97316;
   border-color: #f97316;
   color: #111111;
+}*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .main-grid {
+    grid-template-columns: 1fr 1.2fr;
+    align-items: start;
+  }
+}
+
+.about-box p {
+  margin-bottom: 16px;
+}
+
+.back-link {
+  display: inline-block;
+  text-decoration: none;
+  color: #111111;
+  background-color: #f97316;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-weight: bold;
+}
+
+.back-link:hover {
+  background-color: #fb923c;
+}
+
+.review-card {
+  margin-bottom: 12px;
+}
+
+.review-card blockquote {
+  margin: 0 0 8px 0;
+  font-style: italic;
+}
+
+.review-meta {
+  margin: 0;
+  color: #fdba74;
+  font-size: 14px;
 }
