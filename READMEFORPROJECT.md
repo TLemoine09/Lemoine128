@@ -13,6 +13,7 @@ My original idea was to add those but I had a few errors along the way. One was 
 = Adds it to the menu for you to view and edit
 = You can delete any entry that doesn't sit well with you
 =And you can navigate between three pages
+=Added integer, not null default 0 was added to the items table so each time you log a workout/meal it gets stored.
 
 **Netlify URL**
 https://agent-6b13d397275907ae1762eec1--lemoine128.netlify.app/
