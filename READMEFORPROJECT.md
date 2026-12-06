@@ -16,7 +16,7 @@ My original idea was to add those but I had a few errors along the way. One was 
 =Added integer, not null default 0 was added to the items table so each time you log a workout/meal it gets stored.
 
 **Netlify URL**
-https://agent-6b14dff1fbc0720a3145c60b--lemoine128.netlify.app/
+https://deploy-preview-1--lemoine128.netlify.app/
 
 **GITHUB URL**
 https://github.com/TLemoine09/Lemoine128/blob/main/src/index.html
